@@ -2,7 +2,7 @@
 
 A comprehensive Flutter package for logging, event tracking, and log preprocessing with an integrated beautiful dashboard for visualization.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![Version](https://img.shields.io/badge/version-1.5.0-blue.svg)
 ![Flutter](https://img.shields.io/badge/flutter-%3E%3D3.0.0-green.svg)
 
 ## Features
@@ -42,7 +42,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  flutter_log_processor: ^1.0.0
+  flutter_log_processor: ^latest_version
 ```
 
 Then run:

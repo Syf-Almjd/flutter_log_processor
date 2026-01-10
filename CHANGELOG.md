@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.0] - 2026-01-11
+
+### Added
+- Architecture diagram visualization in README
+- Dashboard preview image in README
+- Enhanced README with visual aids for better understanding
+- Updated GitHub repository links
+
+### Changed
+- Improved documentation structure
+- Enhanced visual presentation of package features
+
+### Fixed
+- Updated contact information in README
+- Corrected repository URLs
+
 ## [1.0.0] - 2026-01-10
 
 ### Added

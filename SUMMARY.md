@@ -89,7 +89,7 @@ flutter_log_processor/
 ```yaml
 # pubspec.yaml
 dependencies:
-  flutter_log_processor: ^1.0.0
+  flutter_log_processor: ^1.5.0
 ```
 
 ### Step 2: Initialize

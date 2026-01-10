@@ -1,6 +1,6 @@
 name: flutter_log_processor
 description: A comprehensive Flutter package for logging, event tracking, and log preprocessing with an integrated dashboard.
-version: 1.0.0
+version: 1.5.0
 homepage: https://github.com/syf-almajd/flutter_log_processor
 
 environment:
