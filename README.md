@@ -18,7 +18,7 @@ A comprehensive Flutter package for logging, event tracking, and log preprocessi
 
 ## Architecture
 
-![Flutter Log Processor Architecture](docs/images/architecture.png)
+![Flutter Log Processor Architecture](doc/images/architecture.png)
 
 The package is built with a clean, modular architecture featuring:
 - **LogService** - Central logging hub with multiple severity levels
@@ -28,7 +28,7 @@ The package is built with a clean, modular architecture featuring:
 
 ## Dashboard Preview
 
-![Dashboard UI](docs/images/dashboard.png)
+![Dashboard UI](doc/images/dashboard.png)
 
 The integrated dashboard provides a comprehensive view of your app's logs and events with:
 - Real-time statistics and metrics
