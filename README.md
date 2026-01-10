@@ -376,5 +376,5 @@ For issues, feature requests, or questions, please file an issue on GitHub. Or c
 
 ---
 
-Made with ❤️ by SaifAlmajd for the Flutter community
+Made with 💙 by SaifAlmajd for the Flutter community
 
