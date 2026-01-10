@@ -2,6 +2,50 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - 2026-01-11
+
+### 🚀 Major Release - Version 2.0
+
+**A complete overhaul with enhanced features, better performance, and stunning new UI enhancements.**
+
+### Added
+- 📊 **Enhanced Dashboard UI** - Complete redesign with modern aesthetics
+- 🎯 **Advanced Pattern Detection** - Improved algorithm for identifying repeated errors
+- 📈 **Statistical Enhancements** - More comprehensive analytics and insights
+- 🔍 **Smart Search** - Enhanced search with better filtering capabilities
+- 📤 **Improved Export** - Better formatting and more export options
+- 🎨 **UI Components** - New customizable widgets for building custom layouts
+- 📋 **Session Management** - Clear old logs based on time duration
+- 🏷️ **Enhanced Metadata Support** - Better handling of custom metadata
+- 🌐 **Comprehensive Documentation** - Fully rewritten README with examples
+- ⚡ **Performance Optimizations** - Faster log processing and rendering
+
+### Changed
+- 🎨 **README Redesign** - Complete overhaul with better structure and visual elements
+- 📦 **Package Version** - Bumped to 2.0.0 for major release
+- 🔧 **API Improvements** - More consistent and intuitive API methods
+- 📱 **Dashboard Layout** - Improved responsiveness and user experience
+- 🎯 **Event Tracking** - Enhanced event tracking with better categorization
+
+### Fixed
+- 🐛 **Deprecated Field** - Removed deprecated `author` field from pubspec.yaml
+- 🔄 **Export Issues** - Fixed various export format inconsistencies
+- 💾 **Storage Optimization** - Better storage management and cleanup
+- 🔍 **Filter Performance** - Improved filtering performance for large datasets
+- 🎨 **UI Rendering** - Fixed various UI rendering issues
+
+### Documentation
+- 📖 **Enhanced README** - Comprehensive guide with examples and best practices
+- 🎯 **Quick Start Guide** - Improved getting started section
+- 📚 **API Reference** - Detailed API documentation with all methods
+- 💡 **Examples** - More code examples and use cases
+- 🏗️ **Architecture** - Updated architecture documentation
+
+### Breaking Changes
+- None - Full backward compatibility maintained
+
+---
+
 ## [1.5.0] - 2026-01-11
 
 ### Added
