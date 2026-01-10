@@ -16,6 +16,26 @@ A comprehensive Flutter package for logging, event tracking, and log preprocessi
 📤 **Export Functionality** - Export logs as JSON, CSV, or text  
 🎨 **Customizable** - Themes and colors can be customized  
 
+## Architecture
+
+![Flutter Log Processor Architecture](docs/images/architecture.png)
+
+The package is built with a clean, modular architecture featuring:
+- **LogService** - Central logging hub with multiple severity levels
+- **EventTracker** - Track user actions and system events
+- **LogDashboard** - Beautiful UI for visualizing and analyzing logs
+- **Local Persistence** - Secure local storage for all data
+
+## Dashboard Preview
+
+![Dashboard UI](docs/images/dashboard.png)
+
+The integrated dashboard provides a comprehensive view of your app's logs and events with:
+- Real-time statistics and metrics
+- Color-coded log entries
+- Interactive filtering and search
+- Beautiful charts and visualizations
+
 ## Installation
 
 Add this to your package's `pubspec.yaml` file:
@@ -352,8 +372,9 @@ MIT License - see LICENSE file for details
 
 ## Support
 
-For issues, feature requests, or questions, please file an issue on GitHub.
+For issues, feature requests, or questions, please file an issue on GitHub. Or contact me at syfalmjd11@gmail.com
 
 ---
 
-Made with ❤️ by the Flutter community
+Made with ❤️ by SaifAlmajd for the Flutter community
+
