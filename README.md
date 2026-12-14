@@ -175,12 +175,16 @@ git clone https://github.com/Syf-Almjd/flutter_log_processor.git
 cd flutter_log_processor
 flutter pub get
 flutter analyze
-cd example && flutter run
+cd example
+flutter create --platforms=web .   # the example ships without platform folders; add ios or android as needed
+flutter run -d chrome
 ```
+
+The example app needs Flutter 3.27 or later.
 
 ## Status
 
-Published on pub.dev (v2.0.0, see [CHANGELOG.md](CHANGELOG.md)). Known gaps: the package has no automated test suite yet; `flutter analyze` reports lint notices in `lib/` (for example deprecated `withOpacity` calls); and the example app uses `CardTheme` where current Flutter expects `CardThemeData`, so it needs a small fix to compile on recent SDKs. Logs are stored unencrypted in `shared_preferences`, so avoid logging secrets or personal data.
+Published on pub.dev (v2.0.0, see [CHANGELOG.md](CHANGELOG.md)). Known gaps: the package has no automated test suite yet, and `flutter analyze` reports lint notices in `lib/` and `example/` (for example deprecated `withOpacity` calls), with no errors on Flutter 3.38.5. Logs are stored unencrypted in `shared_preferences`, so avoid logging secrets or personal data.
 
 ## Contributing
 
