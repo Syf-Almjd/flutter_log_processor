@@ -1,583 +1,196 @@
-# 📊 Flutter Log Processor
+<h1 align="center">Flutter Log Processor</h1>
 
-<div align="center">
+<p align="center">
+  <b>Logging, event tracking and an in-app log dashboard for Flutter: persistent logs, filtering, statistics and JSON/CSV/text export in one package.</b>
+</p>
 
-**A powerful, production-ready Flutter package for advanced logging, event tracking, and analytics with a stunning integrated dashboard.**
-
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://pub.dev/packages/flutter_log_processor)
-[![Flutter](https://img.shields.io/badge/flutter-%3E%3D3.0.0-green.svg)](https://flutter.dev)
-[![License](https://img.shields.io/badge/license-MIT-purple.svg)](LICENSE)
-[![Dart](https://img.shields.io/badge/dart-%3E%3D3.0.0-blue.svg)](https://dart.dev)
-
-[Features](#features) • [Installation](#installation) • [Quick Start](#quick-start) • [Dashboard](#dashboard-preview) • [Examples](#example-app) • [Documentation](#api-reference)
-
-</div>
-
----
-
-## ✨ Features
-
-### 🎯 Core Capabilities
-- **📝 Multi-Level Logging** - 6 severity levels (Verbose, Debug, Info, Warning, Error, Fatal)
-- **🎯 Advanced Event Tracking** - Track user interactions, screen views, and custom events with timing support
-- **📊 Beautiful Dashboard** - Premium, modern UI for visualizing logs and events with real-time statistics
-- **💾 Persistent Storage** - Automatic local storage of logs and events using SharedPreferences
-- **🔍 Smart Filtering** - Advanced search and filtering by level, tag, date range, and custom queries
-- **📤 Multi-Format Export** - Export logs as JSON, CSV, or formatted text
-- **🎨 Fully Customizable** - Custom themes, colors, and UI components
-- **⚡ High Performance** - Minimal overhead with efficient storage and lazy-loading UI
-
-### 📈 Analytics & Insights
-- **Pattern Detection** - Automatically identify repeated errors and issues
-- **Statistical Analysis** - Comprehensive statistics and metrics generation
-- **Time-Based Grouping** - Group and analyze logs by time periods
-- **Session Tracking** - Track user sessions and associate logs with specific users
-- **Metadata Support** - Attach custom metadata to logs for enhanced debugging
-
-### 🎨 Premium UI Components
-- **Interactive Charts** - Beautiful visualizations of log data
-- **Color-Coded Entries** - Easy identification of log levels
-- **Real-Time Updates** - Live dashboard updates as logs are added
-- **Responsive Design** - Optimized for all screen sizes
-- **Dark/Light Themes** - Built-in theme support
+<p align="center">
+  <a href="https://pub.dev/packages/flutter_log_processor"><img src="https://img.shields.io/pub/v/flutter_log_processor?logo=dart&label=pub.dev" alt="pub version"></a>
+  <a href="https://pub.dev/packages/flutter_log_processor/score"><img src="https://img.shields.io/pub/points/flutter_log_processor?logo=dart&label=pub%20points" alt="pub points"></a>
+  <img src="https://img.shields.io/badge/Flutter-%3E%3D3.0-02569B?logo=flutter&logoColor=white" alt="Flutter >=3.0">
+  <img src="https://img.shields.io/badge/Dart-%3E%3D3.0-0175C2?logo=dart&logoColor=white" alt="Dart >=3.0">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Syf-Almjd/flutter_log_processor" alt="License"></a>
+  <img src="https://img.shields.io/github/last-commit/Syf-Almjd/flutter_log_processor" alt="Last commit">
+  <a href="https://github.com/Syf-Almjd/flutter_log_processor/stargazers"><img src="https://img.shields.io/github/stars/Syf-Almjd/flutter_log_processor?style=flat&logo=github" alt="Stars"></a>
+</p>
 
 ---
 
-## 🏗️ Architecture
+## What it does
 
-![Flutter Log Processor Architecture](doc/images/architecture.png)
+`flutter_log_processor` ([pub.dev](https://pub.dev/packages/flutter_log_processor)) is a small logging and lightweight analytics toolkit for Flutter apps. Two singleton services, `LogService` and `EventTracker`, record structured log entries and user events, persist them locally with `shared_preferences`, and expose them as streams. A ready-made `LogDashboard` widget lets you inspect logs and events inside your running app, and `LogProcessor` / `LogExporter` turn the stored data into statistics and exportable text.
 
-The package is built with a clean, modular architecture featuring:
-- **LogService** - Singleton pattern for centralized logging with thread-safe operations
-- **EventTracker** - Dedicated service for tracking user events and analytics
-- **LogProcessor** - Powerful utilities for log analysis and pattern detection
-- **LogDashboard** - Beautiful, customizable UI for visualizing and managing logs
-- **Local Persistence** - Efficient, secure local storage with configurable retention policies
+## Features
 
----
+- **Six log levels**: verbose, debug, info, warning, error, fatal, with a configurable minimum level and optional console output (debug mode only).
+- **Structured entries**: tag, metadata map, error/stack trace, user ID and session ID on every log.
+- **Event tracking**: custom events with category and properties, screen views, button clicks and timed events (`startTimedEvent` / `endTimedEvent`).
+- **Persistence**: logs and events stored locally via `shared_preferences`, capped at 10,000 entries each by default (`maxStoredLogs` is configurable for logs).
+- **Filtering**: `LogFilter` by level set, search text, tag, date range, user and session.
+- **Analysis**: `LogProcessor.processLogs` / `processEvents` for counts per level, tag, name and category; `findPatterns` for repeated errors/warnings; `groupLogsByPeriod`.
+- **Export**: `LogExporter` for JSON, CSV and plain/detailed text.
+- **UI**: `LogDashboard` (Overview, Logs, Events tabs, export menu), plus standalone `LogViewer` and `EventViewer` widgets.
+- **Live streams**: `LogService().logStream` and `EventTracker().eventStream` for reactive consumers.
 
-## 📱 Dashboard Preview
-
-![Dashboard UI](doc/images/dashboard.png)
-
-The integrated dashboard provides a comprehensive view of your app's logs and events:
-- 📊 **Overview Tab** - Real-time statistics, charts, and key metrics
-- 📝 **Logs Tab** - Searchable, filterable log entries with color coding
-- 🎯 **Events Tab** - Event timeline with categories and properties
-- 📤 **Export Options** - One-click export to JSON, CSV, or text
-- 🎨 **Modern Design** - Premium UI with smooth animations and transitions
-
----
-
-## 📦 Installation
-
-Add this to your package's `pubspec.yaml` file:
+## Installation
 
 ```yaml
 dependencies:
   flutter_log_processor: ^2.0.0
 ```
 
-Then run:
-
 ```bash
 flutter pub get
 ```
 
----
+Requires Dart `>=3.0.0 <4.0.0` and Flutter `>=3.0.0`.
 
-## 🚀 Quick Start
-
-### 1️⃣ Initialize the Logger
-
-```dart
-import 'package:flutter_log_processor/flutter_log_processor.dart';
-
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize the log service with configuration
-  await LogService().initialize(
-    userId: 'user123',
-    sessionId: 'session456',
-    enableConsoleOutput: true,
-    minimumLevel: LogLevel.verbose,
-  );
-  
-  runApp(MyApp());
-}
-```
-
-### 2️⃣ Add Logs
-
-```dart
-// Simple logging with different severity levels
-LogService().info('User logged in');
-LogService().warning('Low memory warning');
-LogService().error('Failed to load data', 
-  tag: 'Network',
-  metadata: {'url': 'https://api.example.com', 'statusCode': 404},
-);
-
-// Debug logging with tags
-LogService().debug('Cache hit', 
-  tag: 'Cache',
-  metadata: {'key': 'user_profile', 'ttl': 3600},
-);
-
-// Fatal errors with stack traces
-LogService().fatal('Critical system failure', 
-  tag: 'System',
-  metadata: {'component': 'AuthService'},
-);
-```
-
-### 3️⃣ Track Events
-
-```dart
-// Initialize event tracker
-await EventTracker().initialize(
-  userId: 'user123',
-  sessionId: 'session456',
-);
-
-// Track simple events
-EventTracker().track('button_clicked', 
-  category: 'interaction',
-  properties: {
-    'button_name': 'login',
-    'screen': 'HomeScreen',
-  },
-);
-
-// Track screen views
-EventTracker().trackScreenView('HomeScreen');
-
-// Track timed events (e.g., API calls, loading times)
-EventTracker().startTimedEvent('api_call');
-// ... perform operation ...
-EventTracker().endTimedEvent('api_call', 
-  category: 'network',
-  properties: {
-    'endpoint': '/api/users',
-    'duration_ms': 245,
-  },
-);
-
-// Track button clicks
-EventTracker().trackButtonClick('submit_form', 
-  properties: {'form_type': 'registration'},
-);
-```
-
-### 4️⃣ Show Dashboard
-
-```dart
-import 'package:flutter_log_processor/flutter_log_processor.dart';
-
-// Navigate to the integrated dashboard
-Navigator.push(
-  context,
-  MaterialPageRoute(
-    builder: (context) => LogDashboard(
-      title: 'My App Logs',
-      primaryColor: Colors.deepPurple,
-      showLogs: true,
-      showEvents: true,
-      showStatistics: true,
-    ),
-  ),
-);
-```
-
----
-
-## 🔧 Advanced Usage
-
-### Custom Log Filtering
-
-```dart
-final filter = LogFilter(
-  levels: {LogLevel.error, LogLevel.warning},
-  searchQuery: 'network',
-  startDate: DateTime.now().subtract(Duration(hours: 24)),
-  endDate: DateTime.now(),
-  tag: 'API',
-);
-
-final logs = await LogService().getAllLogs();
-final filtered = logs.where((log) => filter.matches(log)).toList();
-```
-
-### Log Processing & Statistics
-
-```dart
-final logs = await LogService().getAllLogs();
-final stats = LogProcessor.processLogs(logs);
-
-print('Total logs: ${stats.totalLogs}');
-print('Errors: ${stats.errorsCount}');
-print('Warnings: ${stats.warningsCount}');
-print('Info: ${stats.infoCount}');
-
-// Find patterns (repeated errors)
-final patterns = LogProcessor.findPatterns(logs);
-for (final pattern in patterns) {
-  print('Pattern detected: ${pattern.message} (${pattern.count} occurrences)');
-}
-
-// Group logs by time period
-final grouped = LogProcessor.groupLogsByPeriod(logs, period: TimePeriod.hour);
-```
-
-### Export Logs
-
-```dart
-final logs = await LogService().getAllLogs();
-
-// Export as JSON
-final json = LogExporter.exportLogsAsJson(logs);
-
-// Export as CSV
-final csv = LogExporter.exportLogsAsCsv(logs);
-
-// Export as formatted text
-final text = LogExporter.exportLogsAsText(logs);
-
-// Save to file or share with user
-final file = await saveToFile(json, 'logs.json');
-await Share.shareFiles([file.path]);
-```
-
-### Custom UI Components
-
-```dart
-// Use individual viewers for custom layouts
-LogViewer(
-  logs: myLogs,
-  showFilters: true,
-  onRefresh: () => _loadLogs(),
-  primaryColor: Colors.blue,
-)
-
-EventViewer(
-  events: myEvents,
-  onRefresh: () => _loadEvents(),
-  groupByCategory: true,
-)
-
-// Statistics widget
-LogStatisticsWidget(
-  statistics: stats,
-  showCharts: true,
-)
-```
-
-### Session Management
-
-```dart
-// Update user/session context
-LogService().setUserId('new_user_id');
-LogService().setSessionId('new_session_id');
-
-// Clear old logs
-await LogService().clearOldLogs(olderThan: Duration(days: 7));
-
-// Clear all logs
-await LogService().clearLogs();
-```
-
----
-
-## 📖 API Reference
-
-### LogService
-
-The main singleton service for managing logs.
-
-**Initialization:**
-- `initialize({userId, sessionId, enableConsoleOutput, minimumLevel})` - Initialize the service with configuration
-
-**Logging Methods:**
-- `verbose(message, {tag, metadata})` - Log verbose message (detailed debugging)
-- `debug(message, {tag, metadata})` - Log debug message (development)
-- `info(message, {tag, metadata})` - Log informational message
-- `warning(message, {tag, metadata})` - Log warning message
-- `error(message, {tag, metadata, stackTrace})` - Log error message
-- `fatal(message, {tag, metadata, stackTrace})` - Log fatal/critical error
-
-**Management Methods:**
-- `getAllLogs()` - Retrieve all stored logs
-- `clearLogs()` - Clear all logs from storage
-- `clearOldLogs({olderThan})` - Clear logs older than specified duration
-- `setUserId(userId)` - Update user ID for subsequent logs
-- `setSessionId(sessionId)` - Update session ID for subsequent logs
-- `getLogCount()` - Get total number of stored logs
-
----
-
-### EventTracker
-
-Service for tracking user events and analytics.
-
-**Initialization:**
-- `initialize({userId, sessionId})` - Initialize the tracker
-
-**Tracking Methods:**
-- `track(eventName, {category, properties})` - Track a custom event
-- `startTimedEvent(eventName)` - Start timing an event
-- `endTimedEvent(eventName, {category, properties})` - End timing and record event
-- `trackScreenView(screenName, {properties})` - Track screen/page view
-- `trackButtonClick(buttonName, {properties})` - Track button click event
-
-**Management Methods:**
-- `getAllEvents()` - Retrieve all stored events
-- `clearEvents()` - Clear all events from storage
-- `getEventCount()` - Get total number of stored events
-
----
-
-### LogProcessor
-
-Static utility class for processing and analyzing logs.
-
-**Statistical Methods:**
-- `processLogs(logs)` - Generate comprehensive statistics from logs
-- `processEvents(events)` - Generate statistics from events
-
-**Analysis Methods:**
-- `findPatterns(logs, {minOccurrences})` - Detect repeated patterns in logs
-- `groupLogsByPeriod(logs, {period})` - Group logs by time period (hour/day/week)
-- `getLogsByLevel(logs, level)` - Filter logs by severity level
-- `getLogsByTag(logs, tag)` - Filter logs by tag
-
----
-
-### LogDashboard
-
-Main dashboard widget for visualizing logs and events.
-
-**Properties:**
-- `title` (String) - Dashboard title
-- `showLogs` (bool) - Show logs tab (default: true)
-- `showEvents` (bool) - Show events tab (default: true)
-- `showStatistics` (bool) - Show statistics tab (default: true)
-- `primaryColor` (Color?) - Custom primary color for theming
-- `enableExport` (bool) - Enable export functionality (default: true)
-
-**Features:**
-- Tabbed interface with overview, logs, events, and export
-- Real-time updates and statistics
-- Interactive filtering and search
-- Beautiful charts and visualizations
-
----
-
-## 💡 Example App
+## Quick start
 
 ```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_log_processor/flutter_log_processor.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize services
+
   await LogService().initialize(
-    userId: 'demo_user',
-    enableConsoleOutput: true,
+    userId: 'user123',
+    sessionId: 'session456',
+    minimumLevel: LogLevel.debug,
   );
-  await EventTracker().initialize(userId: 'demo_user');
-  
-  // Add sample logs
-  LogService().info('App started', tag: 'Lifecycle');
-  LogService().debug('Initializing services', tag: 'Startup');
-  
-  runApp(MyApp());
+  await EventTracker().initialize(userId: 'user123', sessionId: 'session456');
+
+  runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Log Processor Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.deepPurple,
-        useMaterial3: true,
-      ),
-      home: DemoHomePage(),
-    );
-  }
-}
+// Log
+LogService().info('User logged in', tag: 'Auth');
+LogService().error(
+  'Failed to load data',
+  tag: 'Network',
+  metadata: {'url': 'https://api.example.com', 'statusCode': 404},
+  error: e,
+  stackTrace: st,
+);
 
-class DemoHomePage extends StatelessWidget {
-  void _generateSampleLogs() {
-    // Generate diverse sample logs
-    LogService().verbose('Verbose log entry', tag: 'Debug');
-    LogService().debug('User action detected', tag: 'Analytics');
-    LogService().info('Data loaded successfully', tag: 'Data');
-    LogService().warning('Cache about to expire', tag: 'Cache');
-    LogService().error('Network request failed', 
-      tag: 'Network',
-      metadata: {'url': 'https://api.example.com', 'code': 500},
-    );
-    LogService().fatal('Critical error occurred', 
-      tag: 'System',
-      metadata: {'component': 'DatabaseService'},
-    );
-    
-    // Track sample events
-    EventTracker().trackScreenView('HomeScreen');
-    EventTracker().trackButtonClick('generate_logs_button');
-  }
+// Track events
+EventTracker().trackScreenView('HomeScreen');
+EventTracker().trackButtonClick('submit_form');
+EventTracker().startTimedEvent('api_call');
+// ... work ...
+EventTracker().endTimedEvent('api_call', category: 'network');
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Flutter Log Processor v2.0'),
-        elevation: 2,
-      ),
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.analytics_outlined, size: 80, color: Colors.deepPurple),
-              SizedBox(height: 20),
-              Text(
-                'Flutter Log Processor Demo',
-                style: Theme.of(context).textTheme.headlineSmall,
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 10),
-              Text(
-                'Track logs and events with ease',
-                style: Theme.of(context).textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 40),
-              ElevatedButton.icon(
-                onPressed: () {
-                  _generateSampleLogs();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Sample logs and events generated!'),
-                      backgroundColor: Colors.green,
-                    ),
-                  );
-                },
-                icon: Icon(Icons.add_circle_outline),
-                label: Text('Generate Sample Logs'),
-                style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                ),
-              ),
-              SizedBox(height: 20),
-              ElevatedButton.icon(
-                onPressed: () {
-                  EventTracker().trackButtonClick('open_dashboard_button');
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => LogDashboard(
-                        title: 'My App Dashboard',
-                        primaryColor: Colors.deepPurple,
-                      ),
-                    ),
-                  );
-                },
-                icon: Icon(Icons.dashboard),
-                label: Text('Open Dashboard'),
-                style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                  backgroundColor: Colors.deepPurple,
-                  foregroundColor: Colors.white,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+// Open the dashboard
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (_) => const LogDashboard(title: 'My App Logs')),
+);
 ```
 
----
+### Filter, analyze and export
 
-## 📸 Screenshots
+```dart
+final logs = await LogService().getAllLogs();
 
-The dashboard includes:
-- 📊 **Overview Tab** - Statistics, charts, and key metrics at a glance
-- 📝 **Logs Tab** - Searchable log entries with advanced filtering
-- 🎯 **Events Tab** - Event timeline with categorization and properties
-- 📤 **Export Tab** - One-click export to JSON, CSV, or text
-- 🎨 **Beautiful UI** - Modern, premium design with smooth animations
+final filter = LogFilter(
+  levels: {LogLevel.error, LogLevel.warning},
+  searchQuery: 'network',
+  startDate: DateTime.now().subtract(const Duration(hours: 24)),
+);
+final recent = logs.where(filter.matches).toList();
 
----
+final stats = LogProcessor.processLogs(logs);
+print('${stats.totalLogs} logs, ${stats.errorsCount} errors');
 
-## 💡 Best Practices
+final patterns = LogProcessor.findPatterns(logs);            // List<String>
+final byHour = LogProcessor.groupLogsByPeriod(logs, const Duration(hours: 1));
 
-1. **🚀 Initialize Early** - Initialize services in `main()` before running the app
-2. **🏷️ Use Tags** - Tag logs consistently for better organization and filtering
-3. **📋 Add Metadata** - Include relevant metadata for enhanced debugging and analysis
-4. **📊 Track Meaningful Events** - Focus on user interactions and critical app events
-5. **🗑️ Clean Up Periodically** - Clear old logs to manage storage effectively
-6. **👤 Set User Context** - Always set userId and sessionId for proper tracking
-7. **⚡ Log Appropriately** - Use appropriate log levels (don't log everything as error)
-8. **🔒 Privacy First** - Avoid logging sensitive user data (passwords, tokens, etc.)
+final json = LogExporter.exportLogsAsJson(logs);
+final csv = LogExporter.exportLogsAsCsv(logs);
+```
 
----
+## API overview
 
-## ⚡ Performance
+| Class | Key members |
+| --- | --- |
+| `LogService` | `initialize({userId, sessionId, enableConsoleOutput, minimumLevel, maxStoredLogs})`, `verbose/debug/info/warning/error/fatal(message, {tag, metadata, ...})`, `log(level, message, ...)`, `setUserId`, `setSessionId`, `getAllLogs`, `getLogsCount`, `clearLogs`, `logStream`, `dispose` |
+| `EventTracker` | `initialize({userId, sessionId})`, `track`, `trackScreenView`, `trackButtonClick`, `startTimedEvent`, `endTimedEvent`, `getAllEvents`, `clearEvents`, `setUserId`, `setSessionId`, `eventStream`, `dispose` |
+| `LogProcessor` | `processLogs`, `processEvents`, `findPatterns`, `groupLogsByPeriod` (static) |
+| `LogFilter` | `levels`, `searchQuery`, `tag`, `startDate`, `endDate`, `userId`, `sessionId`, `matches(entry)` |
+| `LogExporter` | `exportLogsAsJson/Csv/Text/DetailedText`, `exportEventsAsJson/Csv` (static) |
+| `LogFormatter` | `format`, `formatDetailed`, `formatTimestamp`, `formatDuration` (static) |
+| `LogDashboard` | `title`, `showLogs`, `showEvents`, `showStatistics`, `primaryColor` |
+| `LogViewer` / `EventViewer` | `logs` / `events`, `onRefresh`, `showFilters` (LogViewer only) |
 
-- **Efficient Storage** - Optimized local storage using SharedPreferences
-- **Configurable Limits** - Maximum of 10,000 logs by default (customizable)
-- **Minimal Overhead** - Negligible performance impact on main thread
-- **Lazy Loading** - UI components use lazy loading for smooth scrolling
-- **Smart Caching** - Intelligent caching reduces redundant operations
-- **Batch Operations** - Batch writes for improved performance
+More guides in the repo: [GETTING_STARTED.md](GETTING_STARTED.md), [INTEGRATION.md](INTEGRATION.md), [QUICK_REFERENCE.md](QUICK_REFERENCE.md), [ARCHITECTURE.md](ARCHITECTURE.md). Some snippets in those older guides may lag behind the API listed above; the source in `lib/` is authoritative.
 
----
+## Architecture
 
-## 🆕 What's New in v2.0.0
+```mermaid
+flowchart TD
+    App["Your Flutter app"] --> LS["LogService (singleton)"]
+    App --> ET["EventTracker (singleton)"]
+    App --> Dash["LogDashboard / LogViewer / EventViewer"]
 
-- Enhanced dashboard UI with better performance
-- Improved filtering and search capabilities
-- Better error pattern detection
-- More export format options
-- Enhanced documentation and examples
-- Performance optimizations
-- Bug fixes and stability improvements
+    LS --> Store["LogStorage"]
+    ET --> Store
+    Store --> Prefs[("shared_preferences")]
 
----
+    LS -.->|"logStream"| Listeners["Your stream listeners"]
+    ET -.->|"eventStream"| Listeners
 
-## 📄 License
+    Dash --> Store
+    Dash --> Proc["LogProcessor (statistics, patterns)"]
+    Dash --> Filter["LogFilter"]
+    Dash --> Export["LogExporter (JSON, CSV, text)"]
+```
 
-MIT License - see [LICENSE](LICENSE) file for details
+### Project structure
 
----
+```text
+lib/
+├── flutter_log_processor.dart   # public exports
+└── src/
+    ├── models/      # LogEntry, LogLevel, EventEntry, LogFilter
+    ├── services/    # LogService, EventTracker, LogStorage, LogProcessor
+    ├── ui/          # LogDashboard, LogViewer, EventViewer
+    └── utils/       # LogFormatter, LogExporter
+example/             # demo app
+doc/images/          # design mockups (illustrative, not app screenshots)
+```
 
-## 🤝 Support & Contributing
+## Tech stack
 
-- **Issues**: Found a bug? [Open an issue](https://github.com/syf-almajd/flutter_log_processor/issues)
-- **Features**: Have an idea? [Request a feature](https://github.com/syf-almjd/flutter_log_processor/issues)
-- **Questions**: Need help? Email me at syfalmjd11@gmail.com
+| Layer | Technology |
+| --- | --- |
+| Language / framework | Dart, Flutter |
+| Dependencies | `shared_preferences`, `path_provider`, `intl` |
+| Tooling | `flutter_lints`, `flutter_test` |
 
----
+## Development
 
-## 🙏 Acknowledgments
+```bash
+git clone https://github.com/Syf-Almjd/flutter_log_processor.git
+cd flutter_log_processor
+flutter pub get
+flutter analyze
+cd example && flutter run
+```
 
-Made with 💙 by [SaifAlmajd](https://github.com/syf-almajd) for the Flutter community
+## Status
 
-**Star ⭐ this repository if you find it helpful!**
+Published on pub.dev (v2.0.0, see [CHANGELOG.md](CHANGELOG.md)). Known gaps: the package has no automated test suite yet; `flutter analyze` reports lint notices in `lib/` (for example deprecated `withOpacity` calls); and the example app uses `CardTheme` where current Flutter expects `CardThemeData`, so it needs a small fix to compile on recent SDKs. Logs are stored unencrypted in `shared_preferences`, so avoid logging secrets or personal data.
 
----
+## Contributing
 
-<div align="center">
+Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**[⬆ Back to Top](#-flutter-log-processor)**
+## License
 
-</div>
+MIT. See [LICENSE](LICENSE).
+
+## Author
+
+**Saif Almajd** - full-stack, Flutter and AI engineer.
+[GitHub](https://github.com/Syf-Almjd) | [LinkedIn](https://www.linkedin.com/in/saif-almajd/)
